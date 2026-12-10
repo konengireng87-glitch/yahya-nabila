@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>The Wedding of Yahya & Nabila</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Roboto+Condensed:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sage: #8F9E8B; --sage-mid: #A8B7A3; --sage-light: #D7E2D4;
+      --leaf-dark: #2D3F34; --cream: #FBF9F4; --wood: #4E3B30; --wood-light: #8A6E5D;
+      --army-green: #4B5827;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: #202B24; font-family: 'Plus Jakarta Sans', sans-serif; color: var(--leaf-dark);
+      height: 100dvh; width: 100vw; overflow: hidden; display: flex; align-items: center; justify-content: center;
+    }
+    .font-serif { font-family: 'Cormorant Garamond', serif; }
+    .font-script { font-family: 'Great Vibes', cursive; }
+
+    .stage {
+      position: relative; width: 100%; height: 100dvh; max-width: 440px; overflow: hidden;
+      background: linear-gradient(180deg, #E3EAE0 0%, #F5F2EB 52%, #DCE4D8 100%);
+      box-shadow: 0 24px 60px rgba(18, 28, 22, 0.55); transform: translateZ(0);
+    }
+    @media (min-width: 500px) {
+      .stage { height: min(94dvh, 840px); aspect-ratio: 9 / 16; width: auto; border-radius: 24px; border: 1px solid rgba(143, 158, 139, 0.45); }
+    }
+
+    /* KUNCI SCENE DALAM AGAR TIDAK PERNAH MUNCUL SEBELUM GERBANG DIBUKA */
+    .parallax-sky, .sunbeams, .floating-layer, #camera-world {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease;
+    }
+    .stage.opened .parallax-sky,
+    .stage.opened .sunbeams,
+    .stage.opened .floating-layer,
+    .stage.opened #camera-world {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .parallax-sky {
+      position: absolute; inset: -14%; z-index: 1; will-change: transform, opacity; backface-visibility: hidden; pointer-events: none;
+      background: radial-gradient(circle at 28% 14%, rgba(255, 250, 235, 0.9) 0%, rgba(245, 242, 235, 0) 48%), linear-gradient(180deg, #CFDAD0 0%, #EAEFE7 42%, #DCE3D8 100%);
+    }
+    .bg-photo-layer {
+      position: absolute; inset: 0;
+      background-image: url('https://i.ibb.co.com/rRBVCRMY/1795528518452.jpg');
+      background-size: cover; background-position: center 45%;
+      opacity: 0.30; mix-blend-mode: multiply;
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.92) 32%, rgba(0, 0, 0, 1) 100%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.92) 32%, rgba(0, 0, 0, 1) 100%);
+      pointer-events: none;
+    }
+
+    .sunbeams {
+      position: absolute; top: -15%; left: -10%; width: 130%; height: 110%; z-index: 2; pointer-events: none;
+      background: linear-gradient(125deg, rgba(255, 252, 240, 0.4) 0%, rgba(255, 252, 240, 0) 32%),
+                  linear-gradient(118deg, transparent 22%, rgba(255, 252, 240, 0.28) 34%, transparent 48%),
+                  linear-gradient(132deg, transparent 42%, rgba(255, 252, 240, 0.22) 54%, transparent 68%);
+      will-change: opacity, transform; animation: sunPulse 9s ease-in-out infinite alternate;
+    }
+    @keyframes sunPulse { 0% { opacity: 0.55; transform: translate3d(-1%, 0, 0); } 100% { opacity: 0.95; transform: translate3d(2%, 0, 0); } }
+
+    .floating-layer { position: absolute; inset: 0; z-index: 18; pointer-events: none; overflow: hidden; }
+    .petal { position: absolute; border-radius: 80% 0 80% 0; opacity: 0; will-change: transform, opacity; animation: petalFall linear infinite; }
+    .sun-dust { position: absolute; border-radius: 50%; background: radial-gradient(circle, #FFFDF5 0%, rgba(255, 250, 225, 0) 70%); opacity: 0; will-change: transform, opacity; animation: dustFloat linear infinite; }
+    @keyframes petalFall { 0% { transform: translate3d(0, -20px, 0) rotate(0deg); opacity: 0; } 15% { opacity: 0.72; } 85% { opacity: 0.6; } 100% { transform: translate3d(65px, 680px, 0) rotate(260deg); opacity: 0; } }
+    @keyframes dustFloat { 0% { transform: translate3d(0, 20px, 0) scale(0.6); opacity: 0; } 30% { opacity: 0.75; } 75% { opacity: 0.55; } 100% { transform: translate3d(0, -130px, 0) scale(1.1); opacity: 0; } }
+
+    #camera-world {
+      position: absolute; top: 0; left: 0; width: 1200px; height: 2950px; z-index: 5;
+      transform-origin: 0 0; will-change: transform, opacity; backface-visibility: hidden;
+    }
+    .world-svg-bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .sway-slow { transform-box: fill-box; transform-origin: top center; animation: leafSway 6.5s ease-in-out infinite alternate; }
+    .sway-alt { transform-box: fill-box; transform-origin: bottom center; animation: leafSway 7.5s ease-in-out 1.2s infinite alternate-reverse; }
+    @keyframes leafSway { 0% { transform: rotate(-2.2deg); } 100% { transform: rotate(2.4deg); } }
+
+    #couple-sprite {
+      position: absolute; top: 0; left: 0; width: 240px; height: 220px; margin-left: -120px; margin-top: -110px;
+      z-index: 14; pointer-events: none; will-change: transform; backface-visibility: hidden;
+    }
+    #plane-flip { width: 100%; height: 100%; will-change: transform; transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1); }
+    #couple-sprite.dir-left #plane-flip { transform: scaleX(-1); }
+    #plane-pitch { width: 100%; height: 100%; will-change: transform; }
+    .wind-streak { stroke-dasharray: 18 14; animation: windDash 0.85s linear infinite; }
+    @keyframes windDash { from { stroke-dashoffset: 32; } to { stroke-dashoffset: 0; } }
+
+    .escort-dove {
+      position: absolute; top: 0; left: 0; width: 84px; height: 66px; margin-left: -42px; margin-top: -33px;
+      z-index: 16; pointer-events: none; opacity: 0; will-change: transform, opacity;
+      transition: opacity 0.8s ease 0.45s; filter: drop-shadow(0 6px 10px rgba(45, 63, 52, 0.24));
+    }
+    .stage.opened .escort-dove { opacity: 1; }
+    .escort-flip { width: 100%; height: 100%; transition: transform 0.45s ease; }
+    .escort-dove.face-right .escort-flip { transform: scaleX(-1); }
+
+    .station { position: absolute; transform: translate3d(-50%, -50%, 0); text-align: center; z-index: 10; transition: opacity 0.7s ease; }
+    .station-top-quote { left: 600px; top: 542px; width: 310px; z-index: 11; opacity: 0; pointer-events: none; }
+    .station-garden { left: 600px; top: 990px; width: 320px; }
+    .garden-badge { display: inline-block; background: var(--cream); border: 1.5px solid var(--sage); padding: 10px 26px; border-radius: 50px; box-shadow: 0 10px 26px rgba(45, 63, 52, 0.14); }
+    .station-quote { left: 600px; top: 280px; width: 345px; opacity: 0.25; }
+    .station-bride { left: 300px; top: 965px; width: 315px; opacity: 0.3; }
+    .station-groom { left: 900px; top: 965px; width: 315px; opacity: 0.3; }
+    .station-event { left: 600px; top: 1465px; width: 340px; opacity: 0.3; }
+    .station-amplop { left: 400px; top: 1945px; width: 345px; opacity: 0.3; }
+    .station-rsvp { left: 800px; top: 2440px; width: 356px; opacity: 0.3; }
+    .station.active { opacity: 1; }
+
+    .card-ivory {
+      background: var(--cream); border: 1.5px solid var(--sage); border-radius: 22px; padding: 20px 18px;
+      position: relative; box-shadow: 0 16px 38px rgba(45, 63, 52, 0.16);
+    }
+    .card-ivory::before { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(143, 158, 139, 0.42); border-radius: 16px; pointer-events: none; }
+    .branch-profile-card {
+      background: var(--cream); border: 1.5px solid var(--wood-light); border-radius: 130px 130px 24px 24px;
+      padding: 30px 20px 24px; position: relative; box-shadow: 0 14px 34px rgba(45, 63, 52, 0.15);
+    }
+    .branch-profile-card::before { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(143, 158, 139, 0.5); border-radius: 124px 124px 18px 18px; pointer-events: none; }
+
+    .role-tag { font-size: 10.5px; letter-spacing: 2.8px; text-transform: uppercase; color: #677A62; font-weight: 700; display: block; margin-bottom: 5px; }
+    .card-title { font-size: 27px; font-weight: 700; color: var(--leaf-dark); line-height: 1.15; margin-bottom: 8px; }
+    .person-name { font-size: 31px; font-weight: 700; color: var(--leaf-dark); line-height: 1.15; margin-bottom: 8px; }
+    .person-parents { font-size: 13px; color: var(--wood); line-height: 1.55; }
+    .person-origin { display: inline-block; margin-top: 10px; font-size: 11px; font-weight: 600; color: var(--leaf-dark); background: #E2E9E0; padding: 5px 14px; border-radius: 30px; }
+    .info-text { font-size: 13px; color: var(--wood); line-height: 1.6; margin-bottom: 14px; }
+    .info-text strong { color: var(--leaf-dark); font-size: 14px; }
+
+    .btn-sage {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: var(--leaf-dark); color: var(--cream); border: none; padding: 10px 20px;
+      border-radius: 50px; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none;
+    }
+    .btn-outline-sage {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: #FFFFFF; color: var(--leaf-dark); border: 1.5px solid var(--sage); padding: 10px 20px;
+      border-radius: 50px; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none;
+    }
+
+    /* AMPLOP DIGITAL: FONT ARIAL NARROW BOLD & LOGO RAPI */
+    .wallet-card {
+      background: rgba(255, 255, 255, 0.92); border: 1.2px solid rgba(143, 158, 139, 0.55);
+      border-radius: 15px; padding: 13px 15px; margin-top: 10px; color: var(--leaf-dark); text-align: left;
+      box-shadow: 0 4px 14px rgba(45, 63, 52, 0.06);
+    }
+    .wallet-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .wallet-brand { display: flex; align-items: center; gap: 9px; }
+    .wallet-brand-name { font-size: 13.5px; font-weight: 800; letter-spacing: 0.4px; line-height: 1; }
+    .wallet-num {
+      font-family: 'Arial Narrow', 'Roboto Condensed', Arial, sans-serif;
+      font-size: 21px; font-weight: 700; letter-spacing: 0.8px; color: var(--leaf-dark); line-height: 1.15;
+      font-variant-numeric: tabular-nums; margin-bottom: 2px;
+    }
+    .wallet-owner { font-size: 12px; color: var(--wood); font-weight: 500; margin-bottom: 9px; }
+    .btn-copy-mini { background: var(--leaf-dark); color: #FFFFFF; border: none; padding: 6px 15px; border-radius: 50px; font-family: inherit; font-size: 11px; font-weight: 600; cursor: pointer; }
+
+    /* FORM & KOLOM UCAPAN DIPERPANJANG (TERLIHAT 4-5 KOMENTAR) */
+    .station-rsvp .card-ivory { padding: 15px 14px; }
+    .station-rsvp .form-input {
+      width: 100%; padding: 7px 11px; border: 1px solid rgba(143, 158, 139, 0.7); border-radius: 10px;
+      font-family: inherit; font-size: 12px; background: #FFFFFF; color: var(--leaf-dark); margin-bottom: 6px; outline: none;
+    }
+    .wishes-scroll {
+      max-height: 265px; overflow-y: auto; margin-top: 8px; padding-right: 4px;
+      scrollbar-width: thin; scrollbar-color: rgba(143, 158, 139, 0.6) transparent;
+    }
+    .wishes-scroll::-webkit-scrollbar { width: 4px; }
+    .wishes-scroll::-webkit-scrollbar-thumb { background: rgba(143, 158, 139, 0.6); border-radius: 4px; }
+    .wish-card {
+      background: #FFFFFF; border: 1px solid rgba(143, 158, 139, 0.4); border-radius: 10px;
+      padding: 7px 10px; text-align: left; margin-bottom: 6px; font-size: 11.5px; line-height: 1.35;
+    }
+
+    /* ================= GERBANG SIMPEL TANPA GAMBAR EKSTERNAL (INSTAN) ================= */
+    .cover-curtain {
+      position: absolute; inset: 0; z-index: 40;
+      display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+      text-align: center; pointer-events: auto; will-change: opacity; padding: 24px 20px 26px;
+      transition: opacity 0.55s ease 0.65s;
+    }
+    .stage.opened .cover-curtain { opacity: 0; pointer-events: none; }
+
+    .gate-half {
+      position: absolute; top: 0; bottom: 0; width: 50.2%; overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 24%, rgba(255, 253, 246, 0.85) 0%, rgba(244, 240, 230, 0) 58%),
+        linear-gradient(180deg, #DDE5D8 0%, #F4F1E8 48%, #CFD9CA 100%);
+      will-change: transform, opacity; backface-visibility: hidden;
+      transition: transform 1.15s cubic-bezier(0.32, 0.04, 0.16, 1), opacity 0.6s ease 0.45s;
+    }
+    .gate-left { left: 0; border-right: 1px solid rgba(143, 158, 139, 0.45); }
+    .gate-right { right: 0; border-left: 1px solid rgba(143, 158, 139, 0.45); }
+
+    .gate-half-inner { position: absolute; top: 0; width: 200%; height: 100%; pointer-events: none; }
+    .gate-left .gate-half-inner { left: 0; }
+    .gate-right .gate-half-inner { left: -100%; }
+
+    .stage.opened .gate-left { transform: translate3d(-105%, 0, 0) scale(1.06); opacity: 0; }
+    .stage.opened .gate-right { transform: translate3d(105%, 0, 0) scale(1.06); opacity: 0; }
+
+    .cover-bottom-ui {
+      position: relative; z-index: 46; width: 100%;
+      display: flex; flex-direction: column; align-items: center;
+      transition: transform 0.7s ease, opacity 0.45s ease;
+    }
+    .stage.opened .cover-bottom-ui { transform: translate3d(0, 35px, 0) scale(1.08); opacity: 0; }
+
+    /* AMPLOP PUTIH BERMAWAR & MERPATI DI ATAS NAMA TAMU & PASANGAN */
+    .cover-envelope-stage {
+      position: relative; width: 280px; height: 142px; margin-bottom: 8px;
+      display: flex; align-items: flex-end; justify-content: center;
+      transition: transform 0.75s ease, opacity 0.45s ease;
+    }
+    .stage.opened .cover-envelope-stage { transform: translate3d(0, -24px, 0) scale(1.08); opacity: 0; }
+
+    .rose-envelope-wrap {
+      width: 174px; height: 120px; z-index: 45;
+      filter: drop-shadow(0 10px 18px rgba(45, 63, 52, 0.2));
+      animation: envelopeFloat 4s ease-in-out infinite alternate;
+    }
+    @keyframes envelopeFloat {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(0, -5px, 0); }
+    }
+
+    /* NAMA TAMU TEPAT DI ATAS NAMA MEMPELAI */
+    .guest-box {
+      background: rgba(255, 255, 255, 0.9); border: 1.2px solid rgba(143, 158, 139, 0.7); border-radius: 14px;
+      padding: 7px 16px; margin: 0 auto 8px; max-width: 265px;
+      box-shadow: 0 6px 18px rgba(45, 63, 52, 0.1);
+    }
+    .guest-box small { display: block; font-size: 10px; color: var(--wood); margin-bottom: 1px; }
+    .guest-box strong { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--leaf-dark); }
+
+    .cover-names-wrap { padding: 2px 14px 8px; margin-bottom: 4px; }
+    .cover-title-tag { font-size: 10.5px; letter-spacing: 3.5px; text-transform: uppercase; color: #566840; font-weight: 700; margin-bottom: 2px; }
+    .cover-names { font-size: 46px; line-height: 1.02; color: var(--leaf-dark); text-shadow: 0 2px 10px rgba(255, 255, 255, 0.85); }
+    .cover-names span { font-size: 28px; color: var(--army-green); margin: 0 4px; }
+
+    /* MERPATI REALISTIS DI SAMPUL */
+    .dove-wrap {
+      position: absolute; top: 2px; width: 96px; height: 78px; z-index: 47; pointer-events: none;
+      will-change: transform, opacity; transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease 0.3s;
+      filter: drop-shadow(0 6px 10px rgba(45, 63, 52, 0.22));
+    }
+    .dove-1 { left: 2px; animation: doveIdleLeft 3.4s ease-in-out infinite alternate; }
+    .dove-1 svg { transform: scaleX(-1); }
+    .dove-2 { right: 2px; animation: doveIdleRight 3.6s ease-in-out infinite alternate; }
+    .stage.opened .dove-1 { animation: none; transform: translate3d(-240px, -110px, 0) rotate(-18deg) scale(1.2); opacity: 0; }
+    .stage.opened .dove-2 { animation: none; transform: translate3d(240px, -110px, 0) rotate(18deg) scale(1.2); opacity: 0; }
+    @keyframes doveIdleLeft { 0% { transform: translate3d(0, 0, 0) rotate(-3deg); } 100% { transform: translate3d(-6px, -8px, 0) rotate(4deg); } }
+    @keyframes doveIdleRight { 0% { transform: translate3d(0, 0, 0) rotate(3deg); } 100% { transform: translate3d(6px, -8px, 0) rotate(-4deg); } }
+
+    .dove-wing-front { transform-box: fill-box; transform-origin: 48% 82%; animation: wingBeat 0.42s ease-in-out infinite alternate; }
+    .dove-wing-back { transform-box: fill-box; transform-origin: 42% 85%; animation: wingBeatBack 0.42s ease-in-out infinite alternate; }
+    @keyframes wingBeat { 0% { transform: scaleY(1) rotate(0deg); } 100% { transform: scaleY(0.54) rotate(-14deg); } }
+    @keyframes wingBeatBack { 0% { transform: scaleY(0.96) rotate(2deg); } 100% { transform: scaleY(0.58) rotate(-10deg); } }
+
+    /* HUD TOP: TOMBOL RUMAH CHROME HIJAU ARMY */
+    .hud-top { position: absolute; top: 14px; left: 14px; right: 14px; z-index: 30; display: flex; justify-content: flex-start; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.6s ease 0.5s; }
+    .stage.opened .hud-top { opacity: 1; pointer-events: auto; }
+    .hud-home-btn {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(251, 249, 244, 0.94); border: 1.5px solid var(--army-green); color: var(--army-green);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(45, 63, 52, 0.18); transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .hud-home-btn:active { transform: scale(0.92); }
+
+    /* HUD BOTTOM: HANYA ANAK PANAH */
+    .hud-bottom { position: absolute; bottom: 14px; left: 14px; right: 14px; z-index: 30; display: flex; justify-content: space-between; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.6s ease 0.55s; }
+    .stage.opened .hud-bottom { opacity: 1; pointer-events: auto; }
+    .step-dots { display: flex; gap: 5px; background: var(--cream); padding: 7px 10px; border-radius: 50px; border: 1px solid rgba(143, 158, 139, 0.6); }
+    .step-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(45, 63, 52, 0.28); cursor: pointer; transition: width 0.3s ease, background-color 0.3s ease; }
+    .step-dot.active { width: 16px; border-radius: 10px; background: var(--leaf-dark); }
+    .hud-btn-nav {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--cream); border: 1px solid var(--sage); color: var(--leaf-dark);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(45, 63, 52, 0.14); transition: transform 0.2s ease;
+    }
+    .hud-btn-nav:active:not(:disabled) { transform: scale(0.92); }
+    .hud-btn-nav:disabled { opacity: 0.35; cursor: default; }
+
+    #toast {
+      position: absolute; top: 56px; left: 50%; transform: translate3d(-50%, -10px, 0);
+      background: var(--leaf-dark); color: #FFFFFF; padding: 9px 18px; border-radius: 50px;
+      font-size: 12px; font-weight: 500; z-index: 60; opacity: 0; pointer-events: none; transition: opacity 0.3s ease, transform 0.3s ease; white-space: nowrap;
+    }
+    #toast.show { opacity: 1; transform: translate3d(-50%, 0, 0); }
+  </style>
+</head>
+<body>
+
+  <!-- DEFINISI DAUN MUSIM GUGUR HIJAU ARMY, KAYU RANTING & GRADASI MERPATI -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;opacity:0;pointer-events:none;">
+    <defs>
+      <linearGradient id="doveBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFFFFF"/>
+        <stop offset="55%" stop-color="#F6F9F5"/>
+        <stop offset="100%" stop-color="#D7E1D5"/>
+      </linearGradient>
+      <linearGradient id="doveWingGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+        <stop offset="0%" stop-color="#FFFFFF"/>
+        <stop offset="60%" stop-color="#EEF3EC"/>
+        <stop offset="100%" stop-color="#CBD6C8"/>
+      </linearGradient>
+      <linearGradient id="doveBackWingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#EDF2EB"/>
+        <stop offset="100%" stop-color="#BECBB9"/>
+      </linearGradient>
+      <linearGradient id="barkGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#6B503E"/>
+        <stop offset="50%" stop-color="#4B3629"/>
+        <stop offset="100%" stop-color="#35241B"/>
+      </linearGradient>
+      <linearGradient id="armyMapleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#637337"/>
+        <stop offset="55%" stop-color="#4B5827"/>
+        <stop offset="100%" stop-color="#38441B"/>
+      </linearGradient>
+      <linearGradient id="armyOakGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#768748"/>
+        <stop offset="60%" stop-color="#56652E"/>
+        <stop offset="100%" stop-color="#3F4C20"/>
+      </linearGradient>
+      <linearGradient id="armyGinkgoGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#879659"/>
+        <stop offset="60%" stop-color="#5E6E33"/>
+        <stop offset="100%" stop-color="#445222"/>
+      </linearGradient>
+      <linearGradient id="hillFadeTop" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#C6D1C2" stop-opacity="0.34"/>
+        <stop offset="32%" stop-color="#C6D1C2" stop-opacity="0.16"/>
+        <stop offset="100%" stop-color="#C6D1C2" stop-opacity="0.03"/>
+      </linearGradient>
+      <linearGradient id="hillFadeLow" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#8F9E8B" stop-opacity="0.20"/>
+        <stop offset="35%" stop-color="#8F9E8B" stop-opacity="0.09"/>
+        <stop offset="100%" stop-color="#8F9E8B" stop-opacity="0.02"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Daun Maple Musim Gugur (Hijau Army) -->
+    <symbol id="leaf-maple" viewBox="0 0 60 60">
+      <path d="M30,54 L30,38" stroke="#423226" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M30,39 L12,35 L16,29 L7,23 L17,20 L15,12 L25,17 L30,5 L35,17 L45,12 L43,20 L53,23 L44,29 L48,35 Z"
+            fill="url(#armyMapleGrad)" stroke="#313C17" stroke-width="1.1" stroke-linejoin="round"/>
+      <path d="M30,38 L30,9 M30,31 L14,25 M30,31 L46,25 M30,24 L19,15 M30,24 L41,15"
+            fill="none" stroke="#809152" stroke-width="0.9" stroke-linecap="round" opacity="0.7"/>
+    </symbol>
+
+    <!-- Daun Oak / Ek Musim Gugur (Hijau Army) -->
+    <symbol id="leaf-oak" viewBox="0 0 60 60">
+      <path d="M30,55 L30,43" stroke="#423226" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M30,43 C21,43 16,37 21,32 C14,30 13,22 20,20 C16,16 19,10 25,11 C25,7 28,4 30,4 C32,4 35,7 35,11 C41,10 44,16 40,20 C47,22 46,30 39,32 C44,37 39,43 30,43 Z"
+            fill="url(#armyOakGrad)" stroke="#354119" stroke-width="1.1" stroke-linejoin="round"/>
+      <path d="M30,42 L30,7 M30,35 L21,31 M30,35 L39,31 M30,25 L20,20 M30,25 L40,20 M30,16 L24,12 M30,16 L36,12"
+            fill="none" stroke="#8C9D5E" stroke-width="0.9" stroke-linecap="round" opacity="0.65"/>
+    </symbol>
+
+    <!-- Ranting Daun Gugur Bertangkai (Hijau Army) -->
+    <symbol id="leaf-rowan" viewBox="0 0 70 70">
+      <path d="M35,64 Q36,36 35,11" fill="none" stroke="#4A3628" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M35,10 C31,15 31,21 35,24 C39,21 39,15 35,10 Z" fill="#4B5827" stroke="#313B18" stroke-width="0.8"/>
+      <path d="M34,26 C26,18 18,18 14,22 C19,27 26,28 34,26 Z" fill="#5D6D31" stroke="#36421B" stroke-width="0.8"/>
+      <path d="M36,26 C44,18 52,18 56,22 C51,27 44,28 36,26 Z" fill="#55642B" stroke="#36421B" stroke-width="0.8"/>
+      <path d="M34,38 C24,29 15,30 11,35 C17,40 26,41 34,38 Z" fill="#6F7F42" stroke="#3E4B20" stroke-width="0.8"/>
+      <path d="M36,38 C46,29 55,30 59,35 C53,40 44,41 36,38 Z" fill="#647338" stroke="#3E4B20" stroke-width="0.8"/>
+      <path d="M34,51 C25,43 17,44 13,49 C19,54 27,54 34,51 Z" fill="#485524" stroke="#2E3816" stroke-width="0.8"/>
+      <path d="M36,51 C45,43 53,44 57,49 C51,54 43,54 36,51 Z" fill="#7B8B4D" stroke="#3E4B20" stroke-width="0.8"/>
+    </symbol>
+
+    <!-- Daun Ginkgo / Birch Musim Gugur (Hijau Army) -->
+    <symbol id="leaf-birch" viewBox="0 0 60 60">
+      <path d="M30,54 Q30,44 30,38" stroke="#423226" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M30,39 C18,38 11,26 14,14 C19,11 26,12 29,18 C30,13 30,13 31,18 C34,12 41,11 46,14 C49,26 42,38 30,39 Z"
+            fill="url(#armyGinkgoGrad)" stroke="#35421A" stroke-width="1.1" stroke-linejoin="round"/>
+      <path d="M30,38 L20,16 M30,38 L26,16 M30,38 L34,16 M30,38 L40,16"
+            fill="none" stroke="#96A669" stroke-width="0.85" stroke-linecap="round" opacity="0.65"/>
+    </symbol>
+  </svg>
+
+  <!-- TEMPLATE MERPATI REALISTIS -->
+  <template id="realistic-dove-tpl">
+    <svg viewBox="0 0 180 140" width="100%" height="100%">
+      <g class="dove-wing-back">
+        <path d="M74,64 C84,36 108,16 136,12 C134,20 128,24 123,26 C128,27 132,31 124,35 C118,38 112,38 106,39 C112,42 114,47 104,49 C96,51 86,58 76,68 Z"
+              fill="url(#doveBackWingGrad)" stroke="#AEBEAA" stroke-width="1.1" stroke-linejoin="round"/>
+        <path d="M88,53 C102,38 118,26 131,18 M84,59 C98,46 112,36 121,32" fill="none" stroke="#C5D2C1" stroke-width="0.9" stroke-linecap="round"/>
+      </g>
+      <path d="M100,82 C122,86 146,96 164,108 C154,111 144,109 138,107 C146,113 151,118 140,120 C130,120 122,115 114,110 C118,116 120,121 108,120 C98,118 86,104 78,94 Z"
+            fill="url(#doveBodyGrad)" stroke="#B8C7B4" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M104,88 L152,108 M98,92 L138,116 M92,94 L115,116" fill="none" stroke="#CED9CB" stroke-width="0.85" stroke-linecap="round"/>
+      <path d="M72,96 C75,103 80,108 86,110 M77,97 C81,102 86,105 90,106" fill="none" stroke="#C68B77" stroke-width="2" stroke-linecap="round"/>
+      <path d="M30,44 C31,34 40,28 50,30 C58,31 62,38 64,46 C68,54 78,56 92,64 C104,72 110,82 104,90 C94,98 76,102 58,98 C42,94 34,82 36,68 C37,60 32,54 30,44 Z"
+            fill="url(#doveBodyGrad)" stroke="#B7C6B3" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M40,68 C42,82 54,93 74,94 C60,90 48,80 44,64 Z" fill="#DDE6DA" opacity="0.7"/>
+      <path d="M31,40 L18,45 L30,47 C32,45 33,42 31,40 Z" fill="#DDA961" stroke="#B6823F" stroke-width="0.9" stroke-linejoin="round"/>
+      <path d="M29,41 C31,40 33,41 33,43 C32,44 30,44 29,43 Z" fill="#EFE8DE"/>
+      <circle cx="40" cy="39" r="3" fill="#233027"/>
+      <circle cx="39" cy="38" r="1.1" fill="#FFFFFF"/>
+      <g class="dove-wing-front">
+        <path d="M62,64 C68,36 96,10 132,4 C135,12 128,18 121,21 C129,21 134,26 124,31 C117,34 111,35 104,36 C113,38 117,44 106,48 C99,51 93,51 87,52 C94,54 96,60 86,64 C78,67 68,70 62,64 Z"
+              fill="url(#doveWingGrad)" stroke="#B5C4B1" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M72,56 C90,34 112,18 128,9 M70,60 C88,42 108,28 121,23 M72,64 C86,50 100,42 110,39 M74,66 C84,56 92,52 98,50"
+              fill="none" stroke="#C5D2C1" stroke-width="1" stroke-linecap="round"/>
+        <path d="M63,62 C69,48 82,36 98,28 C94,40 82,54 68,64 Z" fill="#FFFFFF" opacity="0.65"/>
+      </g>
+    </svg>
+  </template>
+
+  <div class="stage" id="stage">
+    <audio id="bg-music" loop preload="none">
+      <source src="https://audio.jukehost.co.uk/01a20d4e-8ace-7336-8b96-44b817c2b6af" type="audio/mpeg" />
+    </audio>
+
+    <div id="toast">Berhasil!</div>
+
+    <div class="parallax-sky" id="parallax-sky">
+      <div class="bg-photo-layer"></div>
+    </div>
+    <div class="sunbeams"></div>
+    <div class="floating-layer" id="floating-layer"></div>
+
+    <div id="camera-world">
+      <svg class="world-svg-bg" viewBox="0 0 1200 2950">
+        <!-- BUKIT LATAR LEBIH TRANSPARAN AGAR SILUET FOTO DI BAWAH TERLIHAT JELAS -->
+        <path d="M0,1040 Q280,910 600,980 Q920,900 1200,1030 L1200,2950 L0,2950 Z" fill="url(#hillFadeTop)" />
+        <path d="M0,1140 Q320,1050 600,1120 Q900,1040 1200,1135 L1200,2950 L0,2950 Z" fill="url(#hillFadeLow)" />
+
+        <!-- Gazebo (Stop 1) -->
+        <g transform="translate(485, 600)" opacity="0.78">
+          <path d="M115,0 C82,36 34,54 0,66 L230,66 C196,54 148,36 115,0 Z" fill="#3D5245" />
+          <path d="M18,66 L212,66 L204,78 L26,78 Z" fill="#5D473A" />
+          <rect x="34" y="78" width="9" height="175" fill="#5D473A" />
+          <rect x="187" y="78" width="9" height="175" fill="#5D473A" />
+          <rect x="16" y="248" width="198" height="14" rx="4" fill="#3D5245" />
+          <path class="sway-slow" d="M38,78 Q62,130 48,175 M192,78 Q168,125 182,170" fill="none" stroke="#8F9E8B" stroke-width="3.5" />
+          <use href="#sage-flower" x="20" y="54" width="38" height="38" />
+          <use href="#sage-flower" x="172" y="54" width="38" height="38" />
+          <use href="#sage-flower" x="96" y="42" width="38" height="38" />
+        </g>
+
+        <!-- KANOPI ATAS: RANTING KAYU BERCABANG REALISTIS + DAUN MUSIM GUGUR HIJAU ARMY -->
+        <g class="sway-slow">
+          <!-- Dahan & ranting kiri realistis -->
+          <path d="M-20,38 C85,78 168,108 265,98 C345,90 405,76 470,96 C502,106 525,118 545,134 C518,124 494,114 462,107 C395,90 338,105 262,115 C160,127 72,98 -20,64 Z"
+                fill="url(#barkGrad)" />
+          <path d="M155,95 C195,62 232,48 278,36 C244,54 208,74 176,102 Z" fill="#463226" />
+          <path d="M330,93 C368,125 394,144 422,162 C388,148 358,132 316,100 Z" fill="#463226" />
+          <path d="M440,95 C468,72 496,62 524,58 C494,68 474,80 455,102 Z" fill="#4D372A" />
+          <path d="M28,62 C110,94 195,112 292,102 C365,94 428,88 498,112" fill="none" stroke="#7A5D4B" stroke-width="2" opacity="0.55" stroke-linecap="round"/>
+
+          <!-- Dahan & ranting kanan realistis -->
+          <path d="M1220,38 C1115,78 1032,108 935,98 C855,90 795,76 730,96 C698,106 675,118 655,134 C682,124 706,114 738,107 C805,90 862,105 938,115 C1040,127 1128,98 1220,64 Z"
+                fill="url(#barkGrad)" />
+          <path d="M1045,95 C1005,62 968,48 922,36 C956,54 992,74 1024,102 Z" fill="#463226" />
+          <path d="M870,93 C832,125 806,144 778,162 C812,148 842,132 884,100 Z" fill="#463226" />
+          <path d="M760,95 C732,72 704,62 676,58 C706,68 726,80 745,102 Z" fill="#4D372A" />
+          <path d="M1172,62 C1090,94 1005,112 908,102 C835,94 772,88 702,112" fill="none" stroke="#7A5D4B" stroke-width="2" opacity="0.55" stroke-linecap="round"/>
+
+          <!-- Daun Musim Gugur Hijau Army di Kanopi -->
+          <use href="#leaf-maple" x="180" y="20" width="54" height="54" transform="rotate(-18 207 47)"/>
+          <use href="#leaf-rowan" x="260" y="54" width="66" height="66" transform="rotate(14 293 87)"/>
+          <use href="#leaf-oak" x="378" y="130" width="52" height="52" transform="rotate(28 404 156)"/>
+          <use href="#leaf-birch" x="488" y="42" width="48" height="48" transform="rotate(20 512 66)"/>
+          <use href="#leaf-maple" x="440" y="84" width="46" height="46" transform="rotate(15 463 107)"/>
+
+          <use href="#leaf-maple" x="965" y="20" width="54" height="54" transform="rotate(18 992 47)"/>
+          <use href="#leaf-rowan" x="874" y="54" width="66" height="66" transform="rotate(-14 907 87)"/>
+          <use href="#leaf-oak" x="770" y="130" width="52" height="52" transform="rotate(-28 796 156)"/>
+          <use href="#leaf-birch" x="664" y="42" width="48" height="48" transform="rotate(-20 688 66)"/>
+          <use href="#leaf-maple" x="714" y="84" width="46" height="46" transform="rotate(-15 737 107)"/>
+
+          <use href="#sage-flower" x="315" y="82" width="44" height="44" />
+          <use href="#sage-flower" x="840" y="82" width="44" height="44" />
+        </g>
+
+        <!-- TAMAN MEMPELAI (STOP 3 & 4): RANTING REALISTIS + DAUN GUGUR HIJAU ARMY -->
+        <g>
+          <path d="M240,1225 Q600,1145 960,1225" fill="none" stroke="#8F9E8B" stroke-width="4" stroke-dasharray="10 7" opacity="0.5" />
+          <path d="M445,970 Q600,900 755,970" fill="none" stroke="#5D473A" stroke-width="3.5" opacity="0.5" />
+          <use href="#sage-flower" x="572" y="910" width="54" height="54" />
+          <use href="#sage-flower" x="505" y="1165" width="40" height="40" />
+          <use href="#sage-flower" x="655" y="1165" width="40" height="40" />
+
+          <!-- Ranting Taman Kiri Realistis -->
+          <g class="sway-alt">
+            <path d="M68,1180 C90,1085 104,1015 130,938 C146,892 168,856 196,818 C174,864 156,902 140,948 C118,1022 108,1090 92,1180 Z"
+                  fill="url(#barkGrad)" />
+            <path d="M108,1045 C82,996 74,955 82,906 C86,948 96,984 116,1030 Z" fill="#463226" />
+            <path d="M132,960 C158,926 184,908 214,894 C186,918 164,938 140,972 Z" fill="#4D372A" />
+            <path d="M84,1152 C104,1055 124,970 165,870" fill="none" stroke="#7A5D4B" stroke-width="1.6" opacity="0.5" stroke-linecap="round"/>
+            <use href="#leaf-maple" x="58" y="878" width="46" height="46" transform="rotate(-14 81 901)" />
+            <use href="#leaf-oak" x="175" y="808" width="44" height="44" transform="rotate(20 197 830)" />
+            <use href="#leaf-birch" x="190" y="872" width="42" height="42" transform="rotate(35 211 893)" />
+            <use href="#sage-flower" x="145" y="810" width="44" height="44" />
+            <use href="#sage-flower" x="90" y="1030" width="42" height="42" />
+          </g>
+
+          <!-- Ranting Taman Kanan Realistis -->
+          <g class="sway-alt">
+            <path d="M1132,1180 C1110,1085 1096,1015 1070,938 C1054,892 1032,856 1004,818 C1026,864 1044,902 1060,948 C1082,1022 1092,1090 1108,1180 Z"
+                  fill="url(#barkGrad)" />
+            <path d="M1092,1045 C1118,996 1126,955 1118,906 C1114,948 1104,984 1084,1030 Z" fill="#463226" />
+            <path d="M1068,960 C1042,926 1016,908 986,894 C1014,918 1036,938 1060,972 Z" fill="#4D372A" />
+            <path d="M1116,1152 C1096,1055 1076,970 1035,870" fill="none" stroke="#7A5D4B" stroke-width="1.6" opacity="0.5" stroke-linecap="round"/>
+            <use href="#leaf-maple" x="1096" y="878" width="46" height="46" transform="rotate(14 1119 901)" />
+            <use href="#leaf-oak" x="980" y="808" width="44" height="44" transform="rotate(-20 1002 830)" />
+            <use href="#leaf-birch" x="968" y="872" width="42" height="42" transform="rotate(-35 989 893)" />
+            <use href="#sage-flower" x="1008" y="810" width="44" height="44" />
+            <use href="#sage-flower" x="1062" y="1030" width="42" height="42" />
+          </g>
+        </g>
+
+        <!-- Jalur Terbang & Bunga Bawah (Stop 5, 6, 7) -->
+        <g>
+          <path d="M935,1220 Q800,1550 600,1695 T400,2245 T800,2770" fill="none" stroke="#8F9E8B" stroke-width="4.5" stroke-dasharray="10 8" opacity="0.45" />
+          <use href="#sage-flower" x="405" y="1310" width="46" height="46" /><use href="#sage-flower" x="750" y="1310" width="46" height="46" />
+          <use href="#sage-flower" x="415" y="1590" width="40" height="40" /><use href="#sage-flower" x="745" y="1590" width="40" height="40" />
+          <use href="#sage-flower" x="205" y="1760" width="46" height="46" /><use href="#sage-flower" x="550" y="1760" width="46" height="46" />
+          <use href="#sage-flower" x="215" y="2110" width="40" height="40" /><use href="#sage-flower" x="545" y="2110" width="40" height="40" />
+          <use href="#sage-flower" x="605" y="2295" width="46" height="46" /><use href="#sage-flower" x="950" y="2295" width="46" height="46" />
+          <use href="#sage-flower" x="615" y="2685" width="40" height="40" /><use href="#sage-flower" x="945" y="2685" width="40" height="40" />
+        </g>
+      </svg>
+
+      <!-- 2 MERPATI PUTIH REALISTIS PENGIRING DI DEPAN PENGANTIN -->
+      <div class="escort-dove" id="escort-dove-1">
+        <div class="escort-flip" data-dove-slot></div>
+      </div>
+      <div class="escort-dove face-right" id="escort-dove-2">
+        <div class="escort-flip" data-dove-slot></div>
+      </div>
+
+      <!-- PASANGAN ANIME 2D NAIK PESAWAT KERTAS -->
+      <div id="couple-sprite">
+        <div id="plane-flip">
+          <div id="plane-pitch">
+            <svg viewBox="0 0 280 240" width="100%" height="100%">
+              <ellipse cx="145" cy="222" rx="85" ry="9" fill="#3D5245" opacity="0.16" />
+              <g fill="none" stroke="#8F9E8B" stroke-linecap="round" opacity="0.75">
+                <path class="wind-streak" d="M10,136 Q34,132 52,138" stroke-width="2.5" />
+                <path class="wind-streak" d="M4,158 Q28,155 46,160" stroke-width="2" />
+                <path class="wind-streak" d="M18,178 Q38,176 56,178" stroke-width="1.8" />
+              </g>
+              <polygon points="36,134 260,126 112,96" fill="#E6ECE3" stroke="#8F9E8B" stroke-width="1.6" stroke-linejoin="round" />
+
+              <g transform="translate(76, 18)">
+                <path d="M36,30 C36,10 82,8 86,32 C88,42 80,48 76,40 C72,28 48,28 42,42 Z" fill="#3A2921" />
+                <rect x="52" y="54" width="14" height="14" rx="4" fill="#FCE2D2" />
+                <path d="M40,34 C40,56 49,64 60,64 C71,64 80,56 80,34 C80,22 40,22 40,34 Z" fill="#FCE2D2" />
+                <path d="M38,34 C42,20 58,16 68,20 C78,22 84,28 82,38 C74,27 65,25 58,31 C51,25 44,29 38,34 Z" fill="#3A2921" />
+                <ellipse cx="53" cy="43" rx="3" ry="3.8" fill="#3D5245" /><circle cx="52.2" cy="41.6" r="1.2" fill="#FFFFFF" />
+                <ellipse cx="70" cy="43" rx="3" ry="3.8" fill="#3D5245" /><circle cx="69.2" cy="41.6" r="1.2" fill="#FFFFFF" />
+                <path d="M48,37 Q53,35 56,37 M66,37 Q71,35 74,37" fill="none" stroke="#3A2921" stroke-width="1.3" stroke-linecap="round" />
+                <path d="M56,53 Q61,57 66,53" fill="none" stroke="#B67B6B" stroke-width="1.5" stroke-linecap="round" />
+                <polygon points="50,66 70,66 66,112 54,112" fill="#FFFFFF" stroke="#DCE2DA" stroke-width="1" />
+                <polygon points="58,68 62,68 63,104 60,109 57,104" fill="#8F9E8B" />
+                <polygon points="57,66 63,66 62,72 58,72" fill="#3D5245" />
+                <path d="M34,72 C34,65 46,63 52,65 L60,102 L68,65 C74,63 86,65 86,72 L92,126 L28,126 Z" fill="#FFFFFF" stroke="#CFD8CC" stroke-width="1.5" />
+                <polygon points="52,65 60,102 44,86" fill="#F2F4F0" stroke="#CFD8CC" stroke-width="1" />
+                <polygon points="68,65 60,102 76,86" fill="#F2F4F0" stroke="#CFD8CC" stroke-width="1" />
+                <polygon points="70,94 80,94 77,88 72,90" fill="#8F9E8B" />
+                <circle cx="46" cy="84" r="3.6" fill="#8F9E8B" /><circle cx="46" cy="84" r="1.6" fill="#F5F2EB" />
+              </g>
+
+              <g transform="translate(128, 30)">
+                <path d="M26,38 C16,56 14,88 22,102 C35,99 40,86 38,70 Z" fill="#E8EFE6" stroke="#B7C5B3" stroke-width="1.2" />
+                <path d="M70,38 C80,56 82,88 74,102 C61,99 56,86 58,70 Z" fill="#E8EFE6" stroke="#B7C5B3" stroke-width="1.2" />
+                <ellipse cx="48" cy="44" rx="25" ry="27" fill="#FFFFFF" stroke="#C6D1C2" stroke-width="1.5" />
+                <path d="M30,41 C30,60 38,68 48,68 C58,68 66,60 66,41 C66,28 30,28 30,41 Z" fill="#FCE2D2" />
+                <path d="M24,41 C28,22 46,19 52,23 C59,20 72,27 72,42 C63,31 52,30 46,33 C39,29 31,32 24,41 Z" fill="#F8FAF7" stroke="#C6D1C2" stroke-width="1.2" />
+                <path d="M26,58 Q48,74 70,58 Q63,84 48,88 Q33,84 26,58 Z" fill="#FFFFFF" stroke="#C6D1C2" stroke-width="1.3" />
+                <path d="M37,20 Q48,14 59,20" fill="none" stroke="#C6D1C2" stroke-width="2" />
+                <circle cx="48" cy="17" r="2.5" fill="#8F9E8B" />
+                <circle cx="28" cy="52" r="4.5" fill="#8F9E8B" /><circle cx="28" cy="52" r="1.8" fill="#F5F2EB" />
+                <ellipse cx="41" cy="47" rx="3.4" ry="4.2" fill="#3D5245" /><circle cx="40.2" cy="45.4" r="1.3" fill="#FFFFFF" />
+                <path d="M36,43 Q41,40 45,43" fill="none" stroke="#3A2921" stroke-width="1.5" stroke-linecap="round" />
+                <ellipse cx="57" cy="47" rx="3.4" ry="4.2" fill="#3D5245" /><circle cx="56.2" cy="45.4" r="1.3" fill="#FFFFFF" />
+                <path d="M53,43 Q57,40 61,43" fill="none" stroke="#3A2921" stroke-width="1.5" stroke-linecap="round" />
+                <ellipse cx="36" cy="53" rx="3.6" ry="2" fill="#F3A6A6" opacity="0.45" />
+                <ellipse cx="61" cy="53" rx="3.6" ry="2" fill="#F3A6A6" opacity="0.45" />
+                <path d="M45,58 Q48,61 52,58" fill="none" stroke="#C47A7A" stroke-width="1.4" stroke-linecap="round" />
+                <path d="M32,82 L64,82 L60,118 L36,118 Z" fill="#FFFFFF" stroke="#CFD8CC" stroke-width="1.3" />
+                <rect x="35" y="106" width="26" height="7" rx="3" fill="#8F9E8B" />
+                <path d="M62,84 L82,66 L87,72 L66,94 Z" fill="#FFFFFF" stroke="#CFD8CC" stroke-width="1.2" />
+                <circle cx="85" cy="68" r="4" fill="#FCE2D2" />
+                <g transform="translate(24, 92)">
+                  <circle cx="8" cy="10" r="8" fill="#8F9E8B" />
+                  <circle cx="4" cy="7" r="4.5" fill="#F5F2EB" stroke="#8F9E8B" stroke-width="0.9" />
+                  <circle cx="12" cy="8" r="4.5" fill="#D7E2D4" stroke="#3D5245" stroke-width="0.8" />
+                </g>
+              </g>
+
+              <polygon points="56,144 260,126 116,194" fill="#C9D4C5" stroke="#8F9E8B" stroke-width="1.5" stroke-linejoin="round" />
+              <polygon points="30,152 260,126 108,184" fill="#F5F2EB" stroke="#8F9E8B" stroke-width="1.8" stroke-linejoin="round" />
+              <path d="M62,158 L228,132" stroke="#8F9E8B" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+              <use href="#sage-flower" x="92" y="142" width="26" height="26" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- STOP 1: DOA ATAS & SAVE THE DATE -->
+      <div class="station station-top-quote active" id="st-1-quote">
+        <p class="font-serif" style="font-size:14px; font-style:italic; color:var(--leaf-dark); background:rgba(251,249,244,0.92); padding:10px 16px; border-radius:14px; border:1px solid var(--sage); line-height:1.45; box-shadow:0 8px 20px rgba(45,63,52,0.1);">
+          "Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fi khair"
+        </p>
+      </div>
+      <div class="station station-garden active" id="st-1">
+        <div class="garden-badge">
+          <p style="font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--wood); font-weight: 600;">Save The Date</p>
+          <p class="font-script" style="font-size: 30px; color: var(--leaf-dark); line-height: 1.1;">Yahya &amp; Nabila</p>
+        </div>
+      </div>
+
+      <!-- STOP 2: DOA -->
+      <div class="station station-quote" id="st-2">
+        <div class="card-ivory">
+          <span class="role-tag">Bismillahirrahmanirrahim</span>
+          <p class="font-serif" style="font-size: 16.5px; font-style: italic; color: var(--leaf-dark); line-height: 1.55;">
+            "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."
+          </p>
+          <p style="margin-top: 10px; font-size: 12px; font-weight: 700; color: var(--wood); letter-spacing: 1px;">— QS. AR-RUM: 21 —</p>
+        </div>
+      </div>
+
+      <!-- STOP 3: MEMPELAI WANITA -->
+      <div class="station station-bride" id="st-3">
+        <div class="branch-profile-card">
+          <span class="role-tag">Mempelai Wanita</span>
+          <h2 class="font-serif person-name">Aqmarina<br />Tri Nabila</h2>
+          <p class="person-parents">Putri dari<br /><strong>Alm. Bp. Suwarno &amp; Ibu Rusmiyati</strong></p>
+          <span class="person-origin">Sinangohprendeng, Kajen, Kab. Pekalongan</span>
+        </div>
+      </div>
+
+      <!-- STOP 4: MEMPELAI PRIA -->
+      <div class="station station-groom" id="st-4">
+        <div class="branch-profile-card">
+          <span class="role-tag">Mempelai Pria</span>
+          <h2 class="font-serif person-name">Yahya<br />Farikhan</h2>
+          <p class="person-parents">Putra dari<br /><strong>Bapak Suratmin Dul Basir &amp; Ibu Salkiyah</strong></p>
+          <span class="person-origin">Jlegong, Sukoharjo, Wonosobo</span>
+        </div>
+      </div>
+
+      <!-- STOP 5: ACARA & GOOGLE MAPS -->
+      <div class="station station-event" id="st-5">
+        <div class="card-ivory">
+          <span class="role-tag">Rangkaian Acara</span>
+          <h2 class="font-serif card-title">Akad Nikah</h2>
+          <p class="info-text">
+            <strong>Jum'at, 15 Januari 2027</strong><br />
+            Pukul 08.00 WIB – Selesai<br /><br />
+            <strong>Kediaman Mempelai Wanita</strong><br />
+            Sinangohprendeng, Kajen, Kab. Pekalongan
+          </p>
+          <a href="https://maps.app.goo.gl/3DnENx3MzZr98fRo7" target="_blank" rel="noopener" class="btn-outline-sage">
+            Buka Google Maps
+          </a>
+        </div>
+      </div>
+
+      <!-- STOP 6: AMPLOP DIGITAL FONT ARIAL NARROW BOLD & LOGO RAPI -->
+      <div class="station station-amplop" id="st-6">
+        <div class="card-ivory" style="padding: 18px 16px;">
+          <span class="role-tag">Tanda Kasih</span>
+          <h2 class="font-serif card-title" style="font-size: 25px; margin-bottom: 4px;">Amplop Digital</h2>
+          <p style="font-size: 11.5px; color: var(--wood); margin-bottom: 6px;">Doa restu Anda merupakan karunia terindah bagi kami.</p>
+
+          <div class="wallet-card">
+            <div class="wallet-top">
+              <div class="wallet-brand">
+                <svg width="28" height="28" viewBox="0 0 36 36" style="flex-shrink:0;">
+                  <rect width="36" height="36" rx="7" fill="#00529C"/>
+                  <path d="M10.5 8.5h9.2c3.5 0 5.8 1.8 5.8 4.6 0 1.8-1 3.1-2.5 3.6 1.9.5 3 1.9 3 4.1 0 3.1-2.4 4.7-6 4.7h-9.5V8.5zm4.5 7h4c1.4 0 2.3-.7 2.3-1.8s-.9-1.8-2.3-1.8h-4v3.6zm0 6.6h4.3c1.7 0 2.5-.8 2.5-2 0-1.3-.8-2-2.5-2H15v4z" fill="#FFFFFF"/>
+                </svg>
+                <span class="wallet-brand-name" style="color:#00529C;">BANK BRI</span>
+              </div>
+            </div>
+            <div class="wallet-num">699201017924533</div>
+            <div class="wallet-owner">a.n. Yahya Farikhan</div>
+            <button type="button" class="btn-copy-mini" onclick="copyRekening('699201017924533', 'Rekening BRI')">Salin No. BRI</button>
+          </div>
+
+          <div class="wallet-card">
+            <div class="wallet-top">
+              <div class="wallet-brand">
+                <svg width="28" height="28" viewBox="0 0 40 40" style="flex-shrink:0;">
+                  <rect width="40" height="40" rx="8" fill="#EE4D2D"/>
+                  <path d="M14.5 13.5c0-3.1 2.5-5.5 5.5-5.5s5.5 2.4 5.5 5.5h3.5l1.3 15.6a2.4 2.4 0 0 1-2.4 2.6H12.1a2.4 2.4 0 0 1-2.4-2.6L11 13.5h3.5zm2.5 0h6c0-1.6-1.3-2.9-3-2.9s-3 1.3-3 2.9z" fill="#FFFFFF"/>
+                  <path d="M22.8 19.8c-.6-.5-1.6-.9-2.8-.9-1.4 0-2.3.6-2.3 1.4 0 .8.8 1.2 2.2 1.5 2.1.4 3.4 1.2 3.4 3 0 1.9-1.5 3.1-3.9 3.1-1.7 0-3.1-.6-3.9-1.4l1.1-1.5c.7.7 1.8 1.2 2.8 1.2 1.3 0 2.1-.5 2.1-1.3 0-.8-.6-1.1-2.2-1.4-2.1-.4-3.4-1.2-3.4-3 0-1.8 1.5-3 3.7-3 1.5 0 2.7.5 3.5 1.1l-.3 1.2z" fill="#EE4D2D"/>
+                </svg>
+                <span class="wallet-brand-name" style="color:#EE4D2D;">ShopeePay</span>
+              </div>
+            </div>
+            <div class="wallet-num">085876448117</div>
+            <div class="wallet-owner">a.n. Aqmarina Tri Nabila</div>
+            <button type="button" class="btn-copy-mini" onclick="copyRekening('085876448117', 'ShopeePay')">Salin ShopeePay</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STOP 7: RSVP & KOLOM DOA LEBIH PANJANG (4-5 KOMENTAR LANGSUNG TERLIHAT) -->
+      <div class="station station-rsvp" id="st-7">
+        <div class="card-ivory">
+          <span class="role-tag">Konfirmasi &amp; Doa</span>
+          <h2 class="font-serif card-title" style="font-size: 24px; margin-bottom: 6px;">RSVP &amp; Ucapan</h2>
+          <form id="rsvp-form">
+            <input type="text" id="rsvp-name" class="form-input" placeholder="Nama Lengkap" required />
+            <select id="rsvp-status" class="form-input">
+              <option value="Hadir">Ya, Saya Hadir</option>
+              <option value="Tidak Hadir">Maaf, Berhalangan Hadir</option>
+            </select>
+            <textarea id="rsvp-msg" class="form-input" rows="2" placeholder="Tuliskan ucapan & doa terbaik..." required></textarea>
+            <button type="submit" class="btn-sage" style="width: 100%; padding: 8px 16px;">Kirim Ucapan &amp; RSVP</button>
+          </form>
+          <div class="wishes-scroll" id="wishes-container"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HUD TOP: IKON RUMAH ALA GOOGLE CHROME HIJAU ARMY -->
+    <div class="hud-top">
+      <button class="hud-home-btn" id="btn-replay" title="Kembali ke Sampul" aria-label="Kembali ke Sampul">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- HUD BOTTOM: HANYA ANAK PANAH -->
+    <div class="hud-bottom">
+      <button class="hud-btn-nav" id="btn-prev" onclick="prevStep()" title="Sebelumnya" aria-label="Sebelumnya">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5"/>
+          <path d="M12 19l-7-7 7-7"/>
+        </svg>
+      </button>
+      <div class="step-dots" id="step-dots">
+        <span class="step-dot active" onclick="goStep(1)"></span>
+        <span class="step-dot" onclick="goStep(2)"></span>
+        <span class="step-dot" onclick="goStep(3)"></span>
+        <span class="step-dot" onclick="goStep(4)"></span>
+        <span class="step-dot" onclick="goStep(5)"></span>
+        <span class="step-dot" onclick="goStep(6)"></span>
+        <span class="step-dot" onclick="goStep(7)"></span>
+      </div>
+      <button class="hud-btn-nav" id="btn-next" onclick="nextStep()" title="Selanjutnya" aria-label="Selanjutnya">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"/>
+          <path d="M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- GERBANG AWAL SIMPEL (TANPA DELAY GAMBAR EKSTERNAL) -->
+    <div class="cover-curtain" id="cover-curtain">
+      <div class="gate-half gate-left">
+        <div class="gate-half-inner" data-gate-art></div>
+      </div>
+
+      <div class="gate-half gate-right">
+        <div class="gate-half-inner" data-gate-art></div>
+      </div>
+
+      <!-- TEMPLATE SVG GERBANG SIMPEL -->
+      <template id="simple-gate-tpl">
+        <svg viewBox="0 0 400 711" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+          <!-- Bingkai lengkung elegan -->
+          <path d="M22,688 L22,225 C22,95 102,26 200,26 C298,26 378,95 378,225 L378,688 Z"
+                fill="none" stroke="#8F9E8B" stroke-width="1.6" opacity="0.65"/>
+          <path d="M32,678 L32,228 C32,108 108,40 200,40 C292,40 368,108 368,228 L368,678 Z"
+                fill="none" stroke="#4B5827" stroke-width="0.9" stroke-dasharray="5 4" opacity="0.4"/>
+          <!-- Ornamen puncak lengkung -->
+          <circle cx="200" cy="33" r="4" fill="#4B5827" opacity="0.65"/>
+          <path d="M174,36 Q200,20 226,36" fill="none" stroke="#4B5827" stroke-width="1.4" opacity="0.5"/>
+          <!-- Ranting & daun musim gugur hijau army di sudut atas -->
+          <path d="M0,78 C46,68 82,48 122,12" fill="none" stroke="#4E3B30" stroke-width="3.2" stroke-linecap="round" opacity="0.55"/>
+          <path d="M400,78 C354,68 318,48 278,12" fill="none" stroke="#4E3B30" stroke-width="3.2" stroke-linecap="round" opacity="0.55"/>
+          <use href="#leaf-maple" x="18" y="28" width="44" height="44" transform="rotate(-18 40 50)" opacity="0.85"/>
+          <use href="#leaf-oak" x="66" y="10" width="38" height="38" transform="rotate(20 85 29)" opacity="0.8"/>
+          <use href="#leaf-maple" x="338" y="28" width="44" height="44" transform="rotate(18 360 50)" opacity="0.85"/>
+          <use href="#leaf-oak" x="296" y="10" width="38" height="38" transform="rotate(-20 315 29)" opacity="0.8"/>
+          <!-- Garis tengah gerbang -->
+          <line x1="200" y1="42" x2="200" y2="678" stroke="#8F9E8B" stroke-width="0.8" opacity="0.3"/>
+        </svg>
+      </template>
+
+      <!-- AMPLOP PUTIH + MAWAR + MERPATI -> NAMA TAMU -> NAMA PASANGAN -> BUKA UNDANGAN -->
+      <div class="cover-bottom-ui">
+        <div class="cover-envelope-stage">
+          <div class="dove-wrap dove-1" data-dove-slot></div>
+          <div class="dove-wrap dove-2" data-dove-slot></div>
+
+          <!-- Amplop Putih dengan Bunga Mawar -->
+          <div class="rose-envelope-wrap">
+            <svg viewBox="0 0 220 155" width="100%" height="100%">
+              <defs>
+                <linearGradient id="envBody" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="100%" stop-color="#F2EFE7"/>
+                </linearGradient>
+                <linearGradient id="envFlap" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="100%" stop-color="#EAE5DA"/>
+                </linearGradient>
+              </defs>
+              <rect x="20" y="34" width="180" height="110" rx="8" fill="url(#envBody)" stroke="#C9BFA9" stroke-width="1.6"/>
+              <path d="M22,141 L110,82 L198,141" fill="#FBF9F4" stroke="#D5CCBA" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M21,37 L106,92 M199,37 L114,92" fill="none" stroke="#DFD7C8" stroke-width="1.2"/>
+              <path d="M21,36 Q110,104 110,104 Q110,104 199,36 Z" fill="url(#envFlap)" stroke="#C9BFA9" stroke-width="1.4" stroke-linejoin="round"/>
+              <rect x="27" y="40" width="166" height="98" rx="5" fill="none" stroke="#DFD6C5" stroke-width="0.9" stroke-dasharray="3 2"/>
+
+              <!-- Daun mawar hijau army -->
+              <g>
+                <path d="M110,88 C92,84 78,94 74,104 C88,104 100,98 110,88 Z" fill="#4B5827" stroke="#333D18" stroke-width="0.9"/>
+                <path d="M110,88 C128,84 142,94 146,104 C132,104 120,98 110,88 Z" fill="#5D6D31" stroke="#333D18" stroke-width="0.9"/>
+                <path d="M98,78 C84,66 72,66 64,72 C74,80 86,82 98,78 Z" fill="#6F7F42" stroke="#3F4B20" stroke-width="0.9"/>
+                <path d="M122,78 C136,66 148,66 156,72 C146,80 134,82 122,78 Z" fill="#59682F" stroke="#3F4B20" stroke-width="0.9"/>
+                <path d="M110,92 C104,106 110,118 118,122 C122,110 118,100 110,92 Z" fill="#4B5827" stroke="#333D18" stroke-width="0.8"/>
+              </g>
+
+              <!-- Kuncup Mawar Kiri -->
+              <g transform="translate(86, 86)">
+                <circle cx="0" cy="0" r="11" fill="#D97C86" stroke="#A64D58" stroke-width="0.9"/>
+                <path d="M-7,1 C-6,-7 5,-8 7,-1 C4,-4 -3,-4 -7,1 Z" fill="#F2B8BF"/>
+                <path d="M-4,-2 C-1,-6 4,-4 4,1 C1,4 -4,2 -4,-2 Z" fill="#B84B59"/>
+              </g>
+
+              <!-- Kuncup Mawar Kanan -->
+              <g transform="translate(134, 86)">
+                <circle cx="0" cy="0" r="11" fill="#E3949D" stroke="#AD5863" stroke-width="0.9"/>
+                <path d="M-7,1 C-6,-7 5,-8 7,-1 C4,-4 -3,-4 -7,1 Z" fill="#F7CCD1"/>
+                <path d="M-4,-2 C-1,-6 4,-4 4,1 C1,4 -4,2 -4,-2 Z" fill="#C45C69"/>
+              </g>
+
+              <!-- Mawar Utama Mekar di Tengah Segel Amplop -->
+              <g transform="translate(110, 82)">
+                <circle cx="0" cy="0" r="17" fill="#C95966" stroke="#963945" stroke-width="1"/>
+                <path d="M-13,-4 C-15,-14 0,-18 10,-12 C3,-12 -6,-9 -13,-4 Z" fill="#F2A9B1"/>
+                <path d="M12,-6 C16,4 8,15 -3,15 C5,11 10,3 12,-6 Z" fill="#E68893"/>
+                <path d="M-12,4 C-14,13 -2,17 6,13 C-2,13 -9,9 -12,4 Z" fill="#DF7A85"/>
+                <path d="M-8,-6 C-3,-12 8,-10 9,-2 C10,5 2,10 -5,7 C-10,5 -11,-2 -8,-6 Z" fill="#D4606E" stroke="#A63F4B" stroke-width="0.8"/>
+                <path d="M-4,-3 C-1,-7 5,-5 5,0 C5,4 0,6 -3,4 C-6,2 -6,-1 -4,-3 Z" fill="#F7C4CA"/>
+                <circle cx="0" cy="0" r="2.6" fill="#9E313F"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- NAMA TAMU TEPAT DI ATAS NAMA MEMPELAI -->
+        <div class="guest-box">
+          <small>Kepada Yth. Bapak/Ibu/Saudara/i:</small>
+          <strong id="guest-name">Tamu Undangan</strong>
+        </div>
+
+        <!-- NAMA PASANGAN TEPAT DI ATAS TOMBOL BUKA UNDANGAN -->
+        <div class="cover-names-wrap">
+          <p class="cover-title-tag">The Wedding of</p>
+          <h1 class="font-script cover-names">Yahya<span>&amp;</span>Nabila</h1>
+        </div>
+
+        <button class="btn-sage" id="btn-open" style="padding: 12px 32px; font-size: 13.5px; box-shadow: 0 8px 20px rgba(30,20,10,0.28);">
+          Buka Undangan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Render gerbang simpel instan ke kiri & kanan
+    const gateTemplate = document.getElementById('simple-gate-tpl');
+    document.querySelectorAll('[data-gate-art]').forEach(slot => {
+      slot.appendChild(gateTemplate.content.cloneNode(true));
+    });
+
+    // Render merpati realistis ke semua slot (sampul & pengiring)
+    const doveTemplate = document.getElementById('realistic-dove-tpl');
+    document.querySelectorAll('[data-dove-slot]').forEach(slot => {
+      slot.appendChild(doveTemplate.content.cloneNode(true));
+    });
+
+    const FLOWER_IMG_URL = 'https://i.ibb.co.com/n84SYGpR/Picsart-26-11-24-17-51-48-981.png';
+    document.querySelectorAll('use[href="#sage-flower"]').forEach(u => {
+      const img = document.createElementNS('http://www.w3.org/2000/svg', 'image');
+      img.setAttribute('href', FLOWER_IMG_URL);
+      img.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+      ['x', 'y', 'width', 'height'].forEach(a => img.setAttribute(a, u.getAttribute(a)));
+      u.replaceWith(img);
+    });
+
+    const guestParam = new URLSearchParams(window.location.search).get('to');
+    if (guestParam && guestParam.trim() !== '') {
+      document.getElementById('guest-name').textContent = guestParam.trim();
+      document.getElementById('rsvp-name').value = guestParam.trim();
+    }
+
+    const floatingLayer = document.getElementById('floating-layer');
+    const armyLeaves = ['#4B5827', '#5E6E33', '#77874A'];
+    for (let i = 0; i < 12; i++) {
+      const petal = document.createElement('span');
+      petal.className = 'petal';
+      const s = (Math.random() * 8 + 7).toFixed(1);
+      petal.style.cssText = `width:${s}px;height:${s}px;left:${Math.random()*92}%;top:${-Math.random()*20}%;background:${armyLeaves[i % armyLeaves.length]};animation-duration:${Math.random()*6+7}s;animation-delay:${-Math.random()*9}s;`;
+      floatingLayer.appendChild(petal);
+
+      const dust = document.createElement('span');
+      dust.className = 'sun-dust';
+      const ds = (Math.random() * 6 + 4).toFixed(1);
+      dust.style.cssText = `width:${ds}px;height:${ds}px;left:${Math.random()*92+4}%;top:${Math.random()*75+15}%;animation-duration:${Math.random()*5+5}s;animation-delay:${-Math.random()*6}s;`;
+      floatingLayer.appendChild(dust);
+    }
+
+    const stage = document.getElementById('stage');
+    const world = document.getElementById('camera-world');
+    const parallaxSky = document.getElementById('parallax-sky');
+    const coupleSprite = document.getElementById('couple-sprite');
+    const planePitch = document.getElementById('plane-pitch');
+    const escortDove1 = document.getElementById('escort-dove-1');
+    const escortDove2 = document.getElementById('escort-dove-2');
+
+    const cameraStops = {
+      0: { x: 600, y: 800,  z: 0.78, skyY: 0,  skyX: 0,  cx: 600, cy: 815,  cs: 0.88 },
+      1: { x: 600, y: 785,  z: 1.15, skyY: -2, skyX: 0,  cx: 600, cy: 815,  cs: 0.92 },
+      2: { x: 600, y: 365,  z: 1.04, skyY: 5,  skyX: 0,  cx: 600, cy: 545,  cs: 0.76 },
+      3: { x: 300, y: 1055, z: 1.14, skyY: -3, skyX: 4,  cx: 265, cy: 1222, cs: 0.78 },
+      4: { x: 900, y: 1055, z: 1.14, skyY: -3, skyX: -4, cx: 935, cy: 1222, cs: 0.78 },
+      5: { x: 600, y: 1515, z: 1.02, skyY: -5, skyX: 0,  cx: 600, cy: 1695, cs: 0.72 },
+      6: { x: 400, y: 2025, z: 1.02, skyY: -7, skyX: 3,  cx: 400, cy: 2260, cs: 0.68 },
+      7: { x: 800, y: 2495, z: 0.94, skyY: -9, skyX: -3, cx: 800, cy: 2770, cs: 0.65 }
+    };
+
+    const makeSpring = v => ({ val: v, vel: 0 });
+    function stepSpring(s, target, omega, dt) {
+      const exp = Math.exp(-omega * dt), change = s.val - target, temp = (s.vel + omega * change) * dt;
+      s.vel = (s.vel - omega * temp) * exp;
+      s.val = target + (change + temp) * exp;
+    }
+
+    const camState = { x: makeSpring(600), y: makeSpring(800), z: makeSpring(0.78), skyX: makeSpring(0), skyY: makeSpring(0) };
+    const planeState = { x: makeSpring(600), y: makeSpring(815), s: makeSpring(0.88), pitch: makeSpring(0) };
+    const dove1State = { x: makeSpring(340), y: makeSpring(710) };
+    const dove2State = { x: makeSpring(860), y: makeSpring(710) };
+
+    let targetStop = cameraStops[0], currentStep = 0, isOpened = false, lastTime = performance.now();
+    const TOTAL_STEPS = 7;
+
+    function syncTransforms(now) {
+      const t = now * 0.001, hoverY = Math.sin(t * 2.1) * 7.5, hoverTilt = Math.sin(t * 1.6) * 2.2;
+      const vw = stage.clientWidth, vh = stage.clientHeight;
+      const scale = Math.min(vw / 400, vh / 711) * camState.z.val;
+      const tx = (vw / 2) - (camState.x.val * scale), ty = (vh / 2) - (camState.y.val * scale);
+
+      world.style.transform = `translate3d(${tx.toFixed(3)}px, ${ty.toFixed(3)}px, 0) scale(${scale.toFixed(5)})`;
+      parallaxSky.style.transform = `translate3d(${camState.skyX.val.toFixed(3)}%, ${camState.skyY.val.toFixed(3)}%, 0) scale(1.06)`;
+      coupleSprite.style.transform = `translate3d(${planeState.x.val.toFixed(2)}px, ${(planeState.y.val + hoverY).toFixed(2)}px, 0) scale(${planeState.s.val.toFixed(4)})`;
+      planePitch.style.transform = `rotate(${(planeState.pitch.val + hoverTilt).toFixed(2)}deg)`;
+
+      const s = planeState.s.val;
+      const d1FloatX = Math.sin(t * 2.4) * 14, d1FloatY = Math.cos(t * 3.1) * 9;
+      const d2FloatX = Math.cos(t * 2.2) * 14, d2FloatY = Math.sin(t * 2.9) * 9;
+      escortDove1.style.transform = `translate3d(${(dove1State.x.val + d1FloatX).toFixed(2)}px, ${(dove1State.y.val + d1FloatY).toFixed(2)}px, 0) scale(${(s * 0.95).toFixed(4)})`;
+      escortDove2.style.transform = `translate3d(${(dove2State.x.val + d2FloatX).toFixed(2)}px, ${(dove2State.y.val + d2FloatY).toFixed(2)}px, 0) scale(${(s * 0.95).toFixed(4)})`;
+    }
+
+    function renderFrame(now) {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      if (isOpened) {
+        stepSpring(camState.x, targetStop.x, 2.7, dt);
+        stepSpring(camState.y, targetStop.y, 2.7, dt);
+        stepSpring(camState.z, targetStop.z, 2.7, dt);
+        stepSpring(camState.skyX, targetStop.skyX, 2.5, dt);
+        stepSpring(camState.skyY, targetStop.skyY, 2.5, dt);
+
+        stepSpring(planeState.x, targetStop.cx, 3.2, dt);
+        stepSpring(planeState.y, targetStop.cy, 3.2, dt);
+        stepSpring(planeState.s, targetStop.cs, 3.2, dt);
+
+        const s = planeState.s.val;
+        stepSpring(dove1State.x, targetStop.cx - (108 * s), 3.6, dt);
+        stepSpring(dove1State.y, targetStop.cy - (88 * s), 3.6, dt);
+        stepSpring(dove2State.x, targetStop.cx + (112 * s), 3.5, dt);
+        stepSpring(dove2State.y, targetStop.cy - (76 * s), 3.5, dt);
+
+        const isLeft = coupleSprite.classList.contains('dir-left');
+        const rawPitch = Math.max(-18, Math.min(18, (planeState.y.vel * 0.035) - (Math.abs(planeState.x.vel) * 0.008)));
+        stepSpring(planeState.pitch, isLeft ? -rawPitch : rawPitch, 6.0, dt);
+
+        syncTransforms(now);
+      }
+
+      requestAnimationFrame(renderFrame);
+    }
+    syncTransforms(performance.now());
+    requestAnimationFrame(renderFrame);
+
+    function applyCamera(step) {
+      const prevStop = cameraStops[currentStep] || cameraStops[step], stop = cameraStops[step];
+      targetStop = stop;
+
+      if (step > 0) {
+        const goLeft = stop.cx < prevStop.cx - 20 || (step < currentStep && (step === 3 || step === 6));
+        coupleSprite.classList.toggle('dir-left', goLeft);
+        escortDove1.classList.toggle('face-right', !goLeft);
+        escortDove2.classList.toggle('face-right', !goLeft);
+      } else {
+        coupleSprite.classList.remove('dir-left');
+      }
+
+      for (let i = 1; i <= TOTAL_STEPS; i++) {
+        const st = document.getElementById('st-' + i);
+        if (st) st.classList.toggle('active', i === step);
+      }
+      document.getElementById('st-1-quote').classList.toggle('active', step === 1);
+
+      if (step >= 1) {
+        document.querySelectorAll('.step-dot').forEach((d, idx) => d.classList.toggle('active', idx + 1 === step));
+        document.getElementById('btn-prev').disabled = step <= 1;
+        document.getElementById('btn-next').disabled = step >= TOTAL_STEPS;
+      }
+    }
+
+    function goStep(step) {
+      if (step < 1 || step > TOTAL_STEPS) return;
+      applyCamera(step);
+      currentStep = step;
+    }
+    function nextStep() { if (currentStep < TOTAL_STEPS) goStep(currentStep + 1); }
+    function prevStep() { if (currentStep > 1) goStep(currentStep - 1); }
+
+    const bgMusic = document.getElementById('bg-music');
+    document.getElementById('btn-open').addEventListener('click', () => {
+      isOpened = true;
+      stage.classList.add('opened');
+      goStep(1);
+      if (bgMusic) bgMusic.play().catch(() => {});
+    });
+
+    document.getElementById('btn-replay').addEventListener('click', () => {
+      isOpened = false;
+      stage.classList.remove('opened');
+      camState.x = makeSpring(600); camState.y = makeSpring(800); camState.z = makeSpring(0.78);
+      planeState.x = makeSpring(600); planeState.y = makeSpring(815); planeState.s = makeSpring(0.88);
+      dove1State.x = makeSpring(340); dove2State.x = makeSpring(860);
+      applyCamera(0); currentStep = 0; syncTransforms(performance.now());
+    });
+
+    let wheelLock = false;
+    stage.addEventListener('wheel', (e) => {
+      if (!isOpened || wheelLock || e.target.closest('.wishes-scroll, input, textarea, select')) return;
+      if (Math.abs(e.deltaY) < 25) return;
+      wheelLock = true;
+      e.deltaY > 0 ? nextStep() : prevStep();
+      setTimeout(() => { wheelLock = false; }, 750);
+    }, { passive: true });
+
+    let touchStartY = 0, touchStartX = 0;
+    stage.addEventListener('touchstart', (e) => { touchStartY = e.touches[0].clientY; touchStartX = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      if (!isOpened || e.target.closest('.wishes-scroll, input, textarea, select')) return;
+      const dy = touchStartY - e.changedTouches[0].clientY, dx = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(dy) > 45 || Math.abs(dx) > 45) {
+        if (dy > 45 || dx > 45) nextStep();
+        else if (dy < -45 || dx < -45) prevStep();
+      }
+    }, { passive: true });
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    function copyRekening(nomor, label) {
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = nomor; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, nomor.length);
+        try { document.execCommand('copy'); showToast(label + ' (' + nomor + ') disalin!'); }
+        catch { showToast('Salin manual: ' + nomor); }
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(nomor).then(() => showToast(label + ' (' + nomor + ') disalin!')).catch(fallbackCopy);
+      } else { fallbackCopy(); }
+    }
+
+    // ==================== UCAPAN & RSVP VIA GOOGLE SHEET ====================
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbznzjXBOemhQkyhHN7hllHiYUnx3lVvgStDjPJ-vkhGTbcpVnV_FNulX8A4jwqMRBx9Mw/exec';
+
+    const defaultWishes = [
+      {
+        name: 'Rizky Pratama',
+        status: 'Hadir',
+        msg: 'Selamat menempuh hidup baru Yahya & Nabila! Semoga sakinah mawaddah warahmah.'
+      }
+    ];
+
+    function renderWishes(list) {
+      const container = document.getElementById('wishes-container');
+      container.innerHTML = '';
+      list.forEach(w => {
+        const card = document.createElement('div');
+        card.className = 'wish-card';
+        card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;"><strong style="color:var(--leaf-dark);"></strong><span style="font-size:9.5px;background:#E2E9E0;color:var(--leaf-dark);padding:2px 7px;border-radius:12px;font-weight:600;"></span></div><p style="color:var(--wood);margin:0;"></p>`;
+        card.querySelector('strong').textContent = w.name;
+        card.querySelector('span').textContent = w.status;
+        card.querySelector('p').textContent = w.msg;
+        container.appendChild(card);
+      });
+    }
+
+    async function loadWishes() {
+      const container = document.getElementById('wishes-container');
+      container.innerHTML = '<p style="font-size:11.5px;color:var(--wood);padding:8px 0;">Memuat ucapan...</p>';
+
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL + '?t=' + Date.now());
+        const json = await res.json();
+        if (json.status === 'success' && Array.isArray(json.data) && json.data.length > 0) {
+          renderWishes(json.data);
+        } else {
+          renderWishes(defaultWishes);
+        }
+      } catch (err) {
+        renderWishes(defaultWishes);
+      }
+    }
+
+    document.getElementById('rsvp-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const name = document.getElementById('rsvp-name').value.trim();
+      const status = document.getElementById('rsvp-status').value;
+      const msg = document.getElementById('rsvp-msg').value.trim();
+      if (!name || !msg) return;
+
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Mengirim...';
+
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ name, status, msg })
+        });
+        const json = await res.json();
+        if (json.status === 'success') {
+          this.reset();
+          showToast('Terima kasih! Ucapan Anda terkirim.');
+          await loadWishes();
+        } else {
+          showToast('Gagal mengirim ucapan, coba lagi.');
+        }
+      } catch (err) {
+        showToast('Koneksi bermasalah, coba lagi.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      }
+    });
+
+    loadWishes();
+  </script>
+</body>
+</html>
