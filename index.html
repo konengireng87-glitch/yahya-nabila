@@ -180,9 +180,9 @@
     /* ================= GERBANG SIMPEL TANPA GAMBAR EKSTERNAL (INSTAN) ================= */
     .cover-curtain {
       position: absolute; inset: 0; z-index: 40;
-      display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+      display: flex; flex-direction: column; justify-content: flex-start; align-items: center;
       text-align: center; pointer-events: auto; will-change: opacity;
-      padding: clamp(58px, 10dvh, 92px) 20px 28px;
+      padding: clamp(54px, 9dvh, 80px) 20px clamp(42px, 7dvh, 64px);
       transition: opacity 0.55s ease 0.65s;
     }
     .stage.opened .cover-curtain { opacity: 0; pointer-events: none; }
@@ -215,6 +215,7 @@
     .cover-bottom-ui {
       position: relative; z-index: 46; width: 100%;
       display: flex; flex-direction: column; align-items: center;
+      margin: auto 0;
       transition: transform 0.7s ease, opacity 0.45s ease;
     }
     .stage.opened .cover-bottom-ui { transform: translate3d(0, 35px, 0) scale(1.08); opacity: 0; }
@@ -687,14 +688,14 @@
         </div>
       </div>
 
-      <!-- STOP 5: ACARA & GOOGLE MAPS -->
+      <!-- STOP 5: ACARA & GOOGLE MAPS (JAM DIGANTI 09.00) -->
       <div class="station station-event" id="st-5">
         <div class="card-ivory">
           <span class="role-tag">Rangkaian Acara</span>
           <h2 class="font-serif card-title">Akad Nikah</h2>
           <p class="info-text">
             <strong>Jum'at, 15 Januari 2027</strong><br />
-            Pukul 08.00 WIB – Selesai<br /><br />
+            Pukul 09.00 WIB – Selesai<br /><br />
             <strong>Kediaman Mempelai Wanita</strong><br />
             Sinangohprendeng, Kajen, Kab. Pekalongan
           </p>
@@ -830,7 +831,7 @@
         </svg>
       </template>
 
-      <!-- NAMA PASANGAN DIPINDAH KE BAGIAN ATAS GERBANG -->
+      <!-- NAMA PASANGAN DI BAGIAN ATAS GERBANG -->
       <div class="cover-top-ui">
         <div class="cover-names-wrap">
           <p class="cover-title-tag">The Wedding of</p>
@@ -838,7 +839,7 @@
         </div>
       </div>
 
-      <!-- AMPLOP PUTIH + MAWAR + MERPATI -> NAMA TAMU -> BUKA UNDANGAN -->
+      <!-- AMPLOP PUTIH + MAWAR + MERPATI -> NAMA TAMU -> BUKA UNDANGAN (POSISI TENGAH) -->
       <div class="cover-bottom-ui">
         <div class="cover-envelope-stage">
           <div class="dove-wrap dove-1" data-dove-slot></div>
