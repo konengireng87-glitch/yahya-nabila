@@ -50,7 +50,7 @@
     }
     .bg-photo-layer {
       position: absolute; inset: 0;
-      background-image: url('https://i.ibb.co.com/rRBVCRMY/1795528518452.jpg');
+      background-image: url('./1795531542657.jpg');
       background-size: cover; background-position: center 45%;
       opacity: 0.30; mix-blend-mode: multiply;
       -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.92) 32%, rgba(0, 0, 0, 1) 100%);
@@ -180,8 +180,9 @@
     /* ================= GERBANG SIMPEL TANPA GAMBAR EKSTERNAL (INSTAN) ================= */
     .cover-curtain {
       position: absolute; inset: 0; z-index: 40;
-      display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
-      text-align: center; pointer-events: auto; will-change: opacity; padding: 24px 20px 26px;
+      display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+      text-align: center; pointer-events: auto; will-change: opacity;
+      padding: clamp(58px, 10dvh, 92px) 20px 28px;
       transition: opacity 0.55s ease 0.65s;
     }
     .stage.opened .cover-curtain { opacity: 0; pointer-events: none; }
@@ -204,6 +205,13 @@
     .stage.opened .gate-left { transform: translate3d(-105%, 0, 0) scale(1.06); opacity: 0; }
     .stage.opened .gate-right { transform: translate3d(105%, 0, 0) scale(1.06); opacity: 0; }
 
+    .cover-top-ui {
+      position: relative; z-index: 46; width: 100%;
+      display: flex; flex-direction: column; align-items: center;
+      transition: transform 0.7s ease, opacity 0.45s ease;
+    }
+    .stage.opened .cover-top-ui { transform: translate3d(0, -35px, 0) scale(1.08); opacity: 0; }
+
     .cover-bottom-ui {
       position: relative; z-index: 46; width: 100%;
       display: flex; flex-direction: column; align-items: center;
@@ -211,9 +219,9 @@
     }
     .stage.opened .cover-bottom-ui { transform: translate3d(0, 35px, 0) scale(1.08); opacity: 0; }
 
-    /* AMPLOP PUTIH BERMAWAR & MERPATI DI ATAS NAMA TAMU & PASANGAN */
+    /* AMPLOP PUTIH BERMAWAR & MERPATI */
     .cover-envelope-stage {
-      position: relative; width: 280px; height: 142px; margin-bottom: 8px;
+      position: relative; width: 280px; height: 142px; margin-bottom: 10px;
       display: flex; align-items: flex-end; justify-content: center;
       transition: transform 0.75s ease, opacity 0.45s ease;
     }
@@ -229,16 +237,16 @@
       100% { transform: translate3d(0, -5px, 0); }
     }
 
-    /* NAMA TAMU TEPAT DI ATAS NAMA MEMPELAI */
+    /* NAMA TAMU */
     .guest-box {
       background: rgba(255, 255, 255, 0.9); border: 1.2px solid rgba(143, 158, 139, 0.7); border-radius: 14px;
-      padding: 7px 16px; margin: 0 auto 8px; max-width: 265px;
+      padding: 7px 16px; margin: 0 auto 14px; max-width: 265px;
       box-shadow: 0 6px 18px rgba(45, 63, 52, 0.1);
     }
     .guest-box small { display: block; font-size: 10px; color: var(--wood); margin-bottom: 1px; }
     .guest-box strong { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--leaf-dark); }
 
-    .cover-names-wrap { padding: 2px 14px 8px; margin-bottom: 4px; }
+    .cover-names-wrap { padding: 2px 14px 8px; }
     .cover-title-tag { font-size: 10.5px; letter-spacing: 3.5px; text-transform: uppercase; color: #566840; font-weight: 700; margin-bottom: 2px; }
     .cover-names { font-size: 46px; line-height: 1.02; color: var(--leaf-dark); text-shadow: 0 2px 10px rgba(255, 255, 255, 0.85); }
     .cover-names span { font-size: 28px; color: var(--army-green); margin: 0 4px; }
@@ -298,7 +306,7 @@
 </head>
 <body>
 
-  <!-- DEFINISI DAUN MUSIM GUGUR HIJAU ARMY, KAYU RANTING & GRADASI MERPATI -->
+  <!-- DEFINISI DAUN MUSIM GUGUR HIJAU ARMY, KAYU RANTING, BUNGA SAGE & GRADASI MERPATI -->
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;opacity:0;pointer-events:none;">
     <defs>
       <linearGradient id="doveBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -346,6 +354,32 @@
         <stop offset="100%" stop-color="#8F9E8B" stop-opacity="0.02"/>
       </linearGradient>
     </defs>
+
+    <!-- Bunga Sage & Krim Permanen -->
+    <symbol id="sage-flower" viewBox="0 0 64 64">
+      <path d="M16,44 C8,38 8,28 16,24 C22,28 22,38 16,44 Z" fill="#6F826A" stroke="#4D5E49" stroke-width="1"/>
+      <path d="M48,44 C56,38 56,28 48,24 C42,28 42,38 48,44 Z" fill="#7D9078" stroke="#4D5E49" stroke-width="1"/>
+      <path d="M32,54 C24,48 24,38 32,34 C40,38 40,48 32,54 Z" fill="#5D7058" stroke="#3F4F3C" stroke-width="1"/>
+      <g fill="#FBF9F4" stroke="#8F9E8B" stroke-width="1.2">
+        <circle cx="32" cy="18" r="10"/>
+        <circle cx="45" cy="27" r="10"/>
+        <circle cx="40" cy="42" r="10"/>
+        <circle cx="24" cy="42" r="10"/>
+        <circle cx="19" cy="27" r="10"/>
+      </g>
+      <g fill="#E5EDE2" stroke="#8F9E8B" stroke-width="0.9">
+        <circle cx="32" cy="23" r="7"/>
+        <circle cx="40" cy="29" r="7"/>
+        <circle cx="37" cy="38" r="7"/>
+        <circle cx="27" cy="38" r="7"/>
+        <circle cx="24" cy="29" r="7"/>
+      </g>
+      <circle cx="32" cy="32" r="7.5" fill="#FFFFFF" stroke="#8F9E8B" stroke-width="0.9"/>
+      <circle cx="32" cy="32" r="4.2" fill="#C9A86A"/>
+      <circle cx="30.5" cy="30.5" r="1" fill="#FFF7DF"/>
+      <circle cx="33.8" cy="31.2" r="0.9" fill="#8A6E3B"/>
+      <circle cx="32" cy="33.8" r="0.9" fill="#8A6E3B"/>
+    </symbol>
 
     <!-- Daun Maple Musim Gugur (Hijau Army) -->
     <symbol id="leaf-maple" viewBox="0 0 60 60">
@@ -796,7 +830,15 @@
         </svg>
       </template>
 
-      <!-- AMPLOP PUTIH + MAWAR + MERPATI -> NAMA TAMU -> NAMA PASANGAN -> BUKA UNDANGAN -->
+      <!-- NAMA PASANGAN DIPINDAH KE BAGIAN ATAS GERBANG -->
+      <div class="cover-top-ui">
+        <div class="cover-names-wrap">
+          <p class="cover-title-tag">The Wedding of</p>
+          <h1 class="font-script cover-names">Yahya<span>&amp;</span>Nabila</h1>
+        </div>
+      </div>
+
+      <!-- AMPLOP PUTIH + MAWAR + MERPATI -> NAMA TAMU -> BUKA UNDANGAN -->
       <div class="cover-bottom-ui">
         <div class="cover-envelope-stage">
           <div class="dove-wrap dove-1" data-dove-slot></div>
@@ -858,16 +900,10 @@
           </div>
         </div>
 
-        <!-- NAMA TAMU TEPAT DI ATAS NAMA MEMPELAI -->
+        <!-- NAMA TAMU -->
         <div class="guest-box">
           <small>Kepada Yth. Bapak/Ibu/Saudara/i:</small>
           <strong id="guest-name">Tamu Undangan</strong>
-        </div>
-
-        <!-- NAMA PASANGAN TEPAT DI ATAS TOMBOL BUKA UNDANGAN -->
-        <div class="cover-names-wrap">
-          <p class="cover-title-tag">The Wedding of</p>
-          <h1 class="font-script cover-names">Yahya<span>&amp;</span>Nabila</h1>
         </div>
 
         <button class="btn-sage" id="btn-open" style="padding: 12px 32px; font-size: 13.5px; box-shadow: 0 8px 20px rgba(30,20,10,0.28);">
@@ -888,15 +924,6 @@
     const doveTemplate = document.getElementById('realistic-dove-tpl');
     document.querySelectorAll('[data-dove-slot]').forEach(slot => {
       slot.appendChild(doveTemplate.content.cloneNode(true));
-    });
-
-    const FLOWER_IMG_URL = 'https://i.ibb.co.com/n84SYGpR/Picsart-26-11-24-17-51-48-981.png';
-    document.querySelectorAll('use[href="#sage-flower"]').forEach(u => {
-      const img = document.createElementNS('http://www.w3.org/2000/svg', 'image');
-      img.setAttribute('href', FLOWER_IMG_URL);
-      img.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-      ['x', 'y', 'width', 'height'].forEach(a => img.setAttribute(a, u.getAttribute(a)));
-      u.replaceWith(img);
     });
 
     const guestParam = new URLSearchParams(window.location.search).get('to');
